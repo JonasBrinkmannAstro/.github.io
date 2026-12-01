@@ -22,7 +22,11 @@
   let dRa = 0, dDec = 0, lastMove = 0; // last drag step
   let vRa = 0, vDec = 0;               // coasting after a flick
   let queued = false;
-  const show = { grid: true, lines: true, names: true };
+  const show = { grid: true, lines: true, names: true, photos: true };
+  let fly = null;           // glide target when a photo is opened
+  let selected = null;      // photo currently open
+  let travel = 0, clickable = false; // tells a click from a drag
+  const markers = [];       // photo markers drawn in the last frame
 
   // ---------- Prepare the data (unit vectors on the sphere) ----------
   function toVec(raDeg, decDeg) {
@@ -74,6 +78,40 @@
 
   const conNames = data.constellations.map(([name, ra, dec]) => ({ name: name.toUpperCase(), v: toVec(ra, dec) }));
   const starNames = data.names.map(([ra, dec, name, mag]) => ({ name, mag, v: toVec(ra, dec) }));
+
+  // ---------- Your telescope photos (photos/photos.js) ----------
+  // Coordinates may be degrees (83.82) or text ("05h 35m 17s", "-05 23 28", "-05:23:28").
+  function parseCoord(value, isRa) {
+    if (typeof value === "number") return value; // degrees
+    const s = String(value).trim();
+    const parts = s.replace(/^[-+\u2212\u2013]/, "").match(/\d+(?:\.\d+)?/g);
+    if (!parts) return NaN;
+    const [a, b = 0, c = 0] = parts.map(Number);
+    let v = a + b / 60 + c / 3600;
+    if (isRa && (/[h:]/i.test(s) || parts.length > 1)) v *= 15; // hours -> degrees
+    return /^[-\u2212\u2013]/.test(s) ? -v : v;
+  }
+
+  const pad = (n) => String(n).padStart(2, "0");
+  function fmtRa(deg) {
+    const t = Math.round(deg / 15 * 3600);
+    return pad(Math.floor(t / 3600) % 24) + "h " + pad(Math.floor(t % 3600 / 60)) + "m " + pad(t % 60) + "s";
+  }
+  function fmtDec(deg) {
+    const t = Math.round(Math.abs(deg) * 3600);
+    return (deg < 0 ? "\u2212" : "+") + pad(Math.floor(t / 3600)) + "\u00b0 " +
+      pad(Math.floor(t % 3600 / 60)) + "\u2032 " + pad(t % 60) + "\u2033";
+  }
+
+  const photos = (window.SKY_PHOTOS || []).map((p) => {
+    const ra = ((parseCoord(p.ra, true) % 360) + 360) % 360;
+    const dec = parseCoord(p.dec, false);
+    return { ...p, ra, dec, v: toVec(ra, dec) };
+  }).filter((p) => {
+    const ok = Number.isFinite(p.ra) && Number.isFinite(p.dec) && Math.abs(p.dec) <= 90;
+    if (!ok) console.warn("Sky viewer: unreadable coordinates, photo skipped:", p.name);
+    return ok;
+  });
 
   // ---------- Camera and stereographic projection ----------
   let fx, fy, fz, ex, ey, nx, ny, nz, px, py;
@@ -153,6 +191,46 @@
     }
   }
 
+  function drawPhotos() {
+    markers.length = 0;
+    if (!show.photos || !photos.length) return;
+    for (const p of photos) {
+      if (!project(p.v[0], p.v[1], p.v[2]) || !onScreen()) continue;
+      markers.push({ p, x: px, y: py });
+      ctx.strokeStyle = ctx.fillStyle = "#ffc46b";
+      if (p === selected) {
+        ctx.globalAlpha = 0.25;
+        ctx.beginPath();
+        ctx.arc(px, py, 18, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+      ctx.lineWidth = p === selected ? 2.4 : 1.6;
+      ctx.beginPath();
+      ctx.arc(px, py, 8, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(px, py, 2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Labels, skipping any that would overlap one already drawn
+    ctx.font = "600 12px system-ui, sans-serif";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.shadowColor = "#000";
+    ctx.shadowBlur = 4;
+    ctx.fillStyle = "#ffd9a0";
+    const used = [];
+    for (const m of markers) {
+      const x0 = m.x + 13, x1 = x0 + ctx.measureText(m.p.name).width, y0 = m.y - 8, y1 = m.y + 8;
+      if (used.some((b) => x0 < b[2] && x1 > b[0] && y0 < b[3] && y1 > b[1])) continue;
+      used.push([x0, y0, x1, y1]);
+      ctx.fillText(m.p.name, x0, m.y);
+    }
+    ctx.shadowBlur = 0;
+  }
+
   function updateInfo() {
     if (!info) return;
     const hours = view.ra / 15;
@@ -187,6 +265,7 @@
     }
     drawStars();
     if (show.names) drawLabels();
+    drawPhotos();
     updateInfo();
   }
 
@@ -211,6 +290,20 @@
       moving = true;
     } else {
       vRa = vDec = 0;
+    }
+
+    if (fly) {
+      const k = reduceMotion ? 1 : 0.14;
+      const dr = ((fly.ra - view.ra + 540) % 360) - 180; // shortest way round
+      const dd = fly.dec - view.dec;
+      view.ra = (view.ra + dr * k + 360) % 360;
+      view.dec = clamp(view.dec + dd * k, -90, 90);
+      if (Math.abs(dr) + Math.abs(dd) < 0.05) {
+        view.ra = fly.ra;
+        view.dec = fly.dec;
+        fly = null;
+      }
+      moving = true;
     }
 
     if (Math.abs(targetFov - view.fov) > 0.01) {
@@ -247,14 +340,18 @@
     canvas.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     vRa = vDec = 0;
+    fly = null;
+    travel = 0;
+    clickable = pointers.size === 1;
     if (pointers.size === 2) lastPinch = pinchDistance();
     canvas.classList.add("dragging");
   });
 
   canvas.addEventListener("pointermove", (e) => {
     const p = pointers.get(e.pointerId);
-    if (!p) return;
+    if (!p) { hover(e); return; }
     const dx = e.clientX - p.x, dy = e.clientY - p.y;
+    travel += Math.abs(dx) + Math.abs(dy);
     p.x = e.clientX;
     p.y = e.clientY;
 
@@ -277,6 +374,11 @@
     if (pointers.size < 2) lastPinch = 0;
     if (pointers.size === 0) {
       canvas.classList.remove("dragging");
+      if (clickable && travel < 6 && e.type === "pointerup") {
+        clickable = false;
+        const hit = pick(e);
+        if (hit) { openPhoto(hit); return; }
+      }
       // A quick flick keeps coasting for a moment
       if (!reduceMotion && performance.now() - lastMove < 80) {
         vRa = dRa;
@@ -333,6 +435,84 @@
       targetFov = START.fov;
       vRa = vDec = 0;
       requestDraw();
+    });
+  }
+
+  // ---------- Photo markers: clicking, hovering and the photo card ----------
+  function pick(e) {
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left, y = e.clientY - rect.top;
+    let best = null, bestDist = e.pointerType === "touch" ? 26 : 14;
+    for (const m of markers) {
+      const d = Math.hypot(m.x - x, m.y - y);
+      if (d < bestDist) { best = m.p; bestDist = d; }
+    }
+    return best;
+  }
+
+  let hovering = false;
+  function hover(e) {
+    const over = e.pointerType === "mouse" && !!pick(e);
+    if (over !== hovering) {
+      hovering = over;
+      canvas.classList.toggle("over-marker", over);
+    }
+  }
+
+  const card = document.getElementById("sky-photo");
+  const cardImg = document.getElementById("sky-photo-img");
+  const cardLink = document.getElementById("sky-photo-link");
+  const cardTitle = document.getElementById("sky-photo-title");
+  const cardMeta = document.getElementById("sky-photo-meta");
+  const cardNotes = document.getElementById("sky-photo-notes");
+
+  function openPhoto(p) {
+    if (!card) return;
+    selected = p;
+    const src = p.file ? "photos/" + encodeURI(p.file) : "";
+    card.classList.toggle("no-image", !src);
+    cardImg.alt = p.name;
+    if (src) { cardImg.src = src; cardLink.href = src; }
+    cardTitle.textContent = p.name;
+    cardMeta.textContent = "RA " + fmtRa(p.ra) + " \u00b7 Dec " + fmtDec(p.dec) + (p.date ? " \u00b7 " + p.date : "");
+    cardNotes.textContent = p.notes || "";
+    card.hidden = false;
+    fly = { ra: p.ra, dec: p.dec };   // glide the view onto the object
+    targetFov = Math.min(targetFov, 30);
+    vRa = vDec = 0;
+    requestDraw();
+  }
+
+  function closePhoto() {
+    if (!card) return;
+    card.hidden = true;
+    selected = null;
+    requestDraw();
+  }
+
+  if (card) {
+    cardImg.addEventListener("error", () => card.classList.add("no-image"));
+    card.querySelector("[data-photo-close]").addEventListener("click", closePhoto);
+    dialog.addEventListener("close", closePhoto);
+  }
+
+  // "Photos" drop-down: jump to any photo (also works without a mouse)
+  const select = document.getElementById("sky-photo-select");
+  const photoToggle = dialog.querySelector('[data-toggle="photos"]');
+  if (!photos.length) {
+    if (select) select.hidden = true;
+    if (photoToggle) photoToggle.hidden = true;
+  } else if (select) {
+    [...photos].sort((a, b) => a.name.localeCompare(b.name)).forEach((p) => {
+      const opt = document.createElement("option");
+      opt.textContent = p.name;
+      opt.value = photos.indexOf(p);
+      select.append(opt);
+    });
+    select.addEventListener("change", () => {
+      const p = photos[select.value];
+      select.selectedIndex = 0;
+      if (p) openPhoto(p);
     });
   }
 
