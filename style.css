@@ -23,10 +23,29 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.6;
   color: var(--text);
+  background-color: var(--bg);
+}
+
+/* ---------- Flowing background ----------
+   The image sits on a layer that is 50 % taller than the screen. script.js sets
+   --bg-progress (0 at the top of the page, 1 at the bottom) and the layer slides
+   up by that fraction of the extra height, so the picture drifts as you scroll.
+   To change the amount of movement: height 150 % -> shift 50 / 150 = 33.333 %;
+   e.g. height 170 % -> shift 70 / 170 = 41.176 %. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 150%;
+  z-index: -1;
+  pointer-events: none;
   background:
     linear-gradient(rgba(7, 11, 26, 0.55), rgba(7, 11, 26, 0.85)),
-    url("background_image.jpg") center / cover no-repeat fixed;
-  background-color: var(--bg);
+    url("background_image.jpg") center / cover no-repeat;
+  transform: translate3d(0, calc(var(--bg-progress, 0) * -33.333%), 0);
+  will-change: transform;
 }
 
 /* Starfield canvas (currently hidden – delete the "display: none;" line to bring the stars back) */
