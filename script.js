@@ -87,3 +87,30 @@ if (navToggle && nav) {
   resize();
   requestAnimationFrame(draw);
 })();
+
+// ---------- Flowing background (image drifts as you scroll) ----------
+(function flowingBackground() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const root = document.documentElement;
+  let ticking = false;
+
+  function update() {
+    const maxScroll = root.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
+    // 0 at the top of the page, 1 at the bottom – the CSS turns this into movement
+    root.style.setProperty("--bg-progress", progress.toFixed(4));
+    ticking = false;
+  }
+
+  function requestUpdate() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }
+
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate);
+  update();
+})();
