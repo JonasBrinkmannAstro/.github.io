@@ -24,13 +24,14 @@ body {
   line-height: 1.6;
   color: var(--text);
   background:
-  linear-gradient(rgba(7, 11, 26, 0.55), rgba(7, 11, 26, 0.85)),
-  url("background_image.jpg") center / cover no-repeat fixed;
+    linear-gradient(rgba(7, 11, 26, 0.55), rgba(7, 11, 26, 0.85)),
+    url("background_image.jpg") center / cover no-repeat fixed;
   background-color: var(--bg);
 }
 
-/* Starfield canvas sits behind everything */
+/* Starfield canvas (currently hidden – delete the "display: none;" line to bring the stars back) */
 #stars {
+  display: none;
   position: fixed;
   inset: 0;
   z-index: -1;
