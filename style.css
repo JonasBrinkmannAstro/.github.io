@@ -230,6 +230,114 @@ main {
   border-top: 1px solid var(--border);
 }
 
+/* ---------- Observatory icon & window ---------- */
+.observatory-btn {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--accent);
+  background: rgba(15, 22, 48, 0.9);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.observatory-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  color: var(--accent-2);
+}
+
+.observatory-btn:focus-visible,
+.window-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.window {
+  width: min(92vw, 34rem);
+  max-height: 85vh;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text);
+  background: var(--bg-soft);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.window[open] {
+  display: flex;
+  flex-direction: column;
+  animation: window-in 0.2s ease;
+}
+
+.window::backdrop {
+  background: rgba(7, 11, 26, 0.7);
+}
+
+.window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1.25rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid var(--border);
+}
+
+.window-bar h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.window-close {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 1.3rem;
+  line-height: 1;
+  padding: 0.2rem 0.6rem;
+  cursor: pointer;
+}
+
+.window-close:hover {
+  border-color: var(--accent);
+}
+
+.window-body {
+  padding: 1.25rem;
+  overflow-y: auto;
+}
+
+.window-body p {
+  margin: 0;
+  color: var(--muted);
+}
+
+@keyframes window-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window[open] {
+    animation: none;
+  }
+
+  .observatory-btn {
+    transition: none;
+  }
+}
+
 /* ---------- Mobile ---------- */
 @media (max-width: 600px) {
   .nav-toggle {
