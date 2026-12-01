@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jonas Brinkmann – Astrophysics</title>
+  <meta name="description" content="Personal website of Jonas Brinkmann: astrophysics, data analysis and spectroscopic surveys.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated starfield (drawn by script.js) -->
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Back to top">JB</a>
+    <button id="nav-toggle" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
+    <nav id="nav" class="nav">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <p class="eyebrow">Astrophysics</p>
+      <h1>Jonas Brinkmann</h1>
+      <p class="lead">
+        I analyse stellar spectra and survey data to understand how the Milky Way
+        was built. <!-- EDIT: write your own one-sentence introduction -->
+      </p>
+      <a class="button" href="#research">See my work</a>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <h2>About</h2>
+      <p>
+        Welcome to my website. I work in astrophysics with a focus on data analysis
+        and Python pipelines for large spectroscopic surveys.
+        <!-- EDIT: replace this text with a short bio -->
+      </p>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research" class="section">
+      <h2>Research</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Galactic chemical evolution</h3>
+          <p>Chemical abundances of stars as a record of how the Galaxy formed and enriched itself.</p>
+        </article>
+        <article class="card">
+          <h3>Stellar kinematics</h3>
+          <p>Combining positions and motions to separate stellar populations and trace Galactic structure.</p>
+        </article>
+        <article class="card">
+          <h3>Absorption-line spectroscopy</h3>
+          <p>Measuring column densities and line profiles in spectra of distant quasars.</p>
+        </article>
+        <!-- EDIT: change, add or remove cards (copy one <article> block per topic) -->
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <p>
+        Email: <a href="mailto:your.email@example.com">your.email@example.com</a><br>
+        GitHub: <a href="https://github.com/your-username" target="_blank" rel="noopener">github.com/your-username</a>
+        <!-- EDIT: put in your real email address and GitHub username -->
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Jonas Brinkmann</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
