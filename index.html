@@ -364,14 +364,31 @@
         <button class="sky-btn" type="button" data-zoom="out" aria-label="Zoom out">&minus;</button>
         <button class="sky-btn" type="button" data-toggle="lines" aria-pressed="true">Constellations</button>
         <button class="sky-btn" type="button" data-toggle="names" aria-pressed="true">Names</button>
+        <button class="sky-btn" type="button" data-toggle="photos" aria-pressed="true">Photos</button>
         <button class="sky-btn" type="button" data-toggle="grid" aria-pressed="true">Grid</button>
+        <select id="sky-photo-select" class="sky-btn" aria-label="Jump to one of my photos"><option value="">Go to photo…</option></select>
         <button class="sky-btn" type="button" data-sky-reset>Reset</button>
       </div>
+
+      <!-- Opens when a photo marker is clicked -->
+      <aside id="sky-photo" class="sky-photo" hidden>
+        <button class="window-close sky-photo-close" type="button" aria-label="Close photo" data-photo-close>&times;</button>
+        <a id="sky-photo-link" target="_blank" rel="noopener" title="Open full size">
+          <img id="sky-photo-img" alt="">
+        </a>
+        <p class="sky-photo-missing">Photo file not found. Check the file name in photos/photos.js.</p>
+        <div class="sky-photo-text">
+          <h3 id="sky-photo-title"></h3>
+          <p id="sky-photo-meta" class="sky-photo-meta"></p>
+          <p id="sky-photo-notes"></p>
+        </div>
+      </aside>
     </div>
   </dialog>
 
   <script src="script.js"></script>
   <script src="sky-data.js"></script>
+  <script src="photos/photos.js"></script>
   <script src="sky.js"></script>
 
 </body>
