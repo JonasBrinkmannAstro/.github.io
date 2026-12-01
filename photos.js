@@ -18,25 +18,20 @@
 // ---------------------------------------------------------------------------
 window.SKY_PHOTOS = [
   {
-    name: "Orion Nebula (M42)",
-    file: "m42.jpg",
-    ra: "05h 35m 17s",
-    dec: "-05 23 28",
-    date: "2025-12-14",
-    notes: "EXAMPLE ENTRY – replace it with your own photo."
-  },
-  {
     name: "Andromeda Galaxy (M31)",
-    file: "m31.jpg",
+    file: "M31_Andromeda.jpg",
     ra: "00h 42m 44s",
     dec: "+41 16 09",
-    notes: "EXAMPLE ENTRY – replace it with your own photo."
+    notes: "Example entry. Replace this text with your own details (telescope, camera, exposure, date ...)."
   },
-  {
-    name: "Pleiades (M45)",
-    file: "m45.jpg",
-    ra: "03h 47m 24s",
-    dec: "+24 07 00",
-    notes: "EXAMPLE ENTRY – replace it with your own photo."
-  },
+
+  // To add another photo, copy the block above (from { to },) and change the values:
+  // {
+  //   name: "Orion Nebula (M42)",
+  //   file: "m42.jpg",
+  //   ra: "05h 35m 17s",
+  //   dec: "-05 23 28",
+  //   date: "2025-12-14",
+  //   notes: "..."
+  // },
 ];
