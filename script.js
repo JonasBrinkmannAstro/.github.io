@@ -118,3 +118,23 @@ if (navToggle && nav) {
   window.addEventListener("resize", requestUpdate);
   update();
 })();
+
+// ---------- Observatory window ----------
+(function observatoryWindow() {
+  const openBtn = document.getElementById("observatory-btn");
+  const dialog = document.getElementById("observatory-dialog");
+  if (!openBtn || !dialog || typeof dialog.showModal !== "function") return;
+
+  // Open from the icon
+  openBtn.addEventListener("click", () => dialog.showModal());
+
+  // Close with the X button (Esc works automatically)
+  dialog.querySelectorAll("[data-close]").forEach((btn) => {
+    btn.addEventListener("click", () => dialog.close());
+  });
+
+  // Close when clicking the dark area outside the window
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+})();
