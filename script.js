@@ -92,6 +92,10 @@ if (navToggle && nav) {
 (function flowingBackground() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+  // Modern browsers move the background with a CSS scroll timeline (see style.css),
+  // which is smoother than anything done in JavaScript. Only older ones need this.
+  if (window.CSS && CSS.supports("animation-timeline: scroll()")) return;
+
   const root = document.documentElement;
   let ticking = false;
 
