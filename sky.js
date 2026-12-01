@@ -113,6 +113,15 @@
     return ok;
   });
 
+  // With photos, the view opens on the first one in photos.js
+  if (photos.length) {
+    START.ra = photos[0].ra;
+    START.dec = photos[0].dec;
+    START.fov = 40;
+    Object.assign(view, START);
+    targetFov = START.fov;
+  }
+
   // ---------- Camera and stereographic projection ----------
   let fx, fy, fz, ex, ey, nx, ny, nz, px, py;
 
@@ -205,9 +214,14 @@
         ctx.fill();
         ctx.globalAlpha = 1;
       }
-      ctx.lineWidth = p === selected ? 2.4 : 1.6;
+      ctx.globalAlpha = 0.12;
       ctx.beginPath();
-      ctx.arc(px, py, 8, 0, Math.PI * 2);
+      ctx.arc(px, py, 16, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      ctx.lineWidth = p === selected ? 2.6 : 2;
+      ctx.beginPath();
+      ctx.arc(px, py, 10, 0, Math.PI * 2);
       ctx.stroke();
       ctx.beginPath();
       ctx.arc(px, py, 2, 0, Math.PI * 2);
@@ -223,7 +237,7 @@
     ctx.fillStyle = "#ffd9a0";
     const used = [];
     for (const m of markers) {
-      const x0 = m.x + 13, x1 = x0 + ctx.measureText(m.p.name).width, y0 = m.y - 8, y1 = m.y + 8;
+      const x0 = m.x + 16, x1 = x0 + ctx.measureText(m.p.name).width, y0 = m.y - 8, y1 = m.y + 8;
       if (used.some((b) => x0 < b[2] && x1 > b[0] && y0 < b[3] && y1 > b[1])) continue;
       used.push([x0, y0, x1, y1]);
       ctx.fillText(m.p.name, x0, m.y);
