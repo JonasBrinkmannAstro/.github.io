@@ -263,8 +263,8 @@ main {
 }
 
 .window {
-  width: min(92vw, 34rem);
-  max-height: 85vh;
+  width: min(96vw, 72rem);
+  height: min(88vh, 48rem);
   padding: 0;
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -314,13 +314,92 @@ main {
 }
 
 .window-body {
-  padding: 1.25rem;
-  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
 }
 
 .window-body p {
   margin: 0;
   color: var(--muted);
+}
+
+/* Sky viewer (inside the observatory window) */
+.sky {
+  position: relative;
+}
+
+.sky canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #02040c;
+  touch-action: none;
+  cursor: grab;
+}
+
+.sky canvas.dragging {
+  cursor: grabbing;
+}
+
+.sky canvas:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.sky-hint,
+.sky-info {
+  position: absolute;
+  top: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-shadow: 0 1px 4px #000;
+  pointer-events: none;
+}
+
+.sky-hint { left: 0.9rem; }
+.sky-info { right: 0.9rem; font-variant-numeric: tabular-nums; }
+
+.sky-toolbar {
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.sky-btn {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  background: rgba(7, 11, 26, 0.8);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.sky-btn:hover,
+.sky-btn[aria-pressed="true"] {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.sky-btn[aria-pressed="true"] {
+  background: rgba(122, 162, 255, 0.18);
+}
+
+.sky-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .sky-hint { display: none; }
 }
 
 @keyframes window-in {
