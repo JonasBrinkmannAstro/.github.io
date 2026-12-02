@@ -64,5 +64,41 @@ window.SKY_PHOTOS = [
     file: "M3_Globular_Cluster.jpg",
     ra: "13h 42m 11s",
     dec: "+28 22 38"
+  },
+  {
+    name: "Squid Nebula (Ou4)",
+    file: "Ou4_Squid_Nebula.jpg",
+    ra: "21h 11m 48s",
+    dec: "+59 57 00"
+  },
+  {
+    name: "Orion Constellation",
+    file: "Orion_Constellation.jpg",
+    ra: "05h 36m 12s",
+    dec: "-01 12 07"
+  },
+  {
+    name: "Sagittarius Constellation",
+    file: "Sagitarius_Constellation.jpg",
+    ra: "19h 00m 00s",
+    dec: "-25 00 00"
+  },
+  {
+    name: "Cygnus Constellation",
+    file: "Cygnus_Constellation.jpg",
+    ra: "20h 22m 14s",
+    dec: "+40 15 24"
+  },
+  {
+    name: "Spaghetti Nebula (Simeis 147 / S147)",
+    file: "S147_Spaghetti_Nebula.jpg",
+    ra: "05h 39m 06s",
+    dec: "+27 59 55"
+  },
+  {
+    name: "Cygnus Mosaic (Siril)",
+    file: "Cygnus mosaik Siril.jpg",
+    ra: "20h 22m 14s",
+    dec: "+40 15 24"
   }
 ];
