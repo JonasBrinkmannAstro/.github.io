@@ -360,6 +360,16 @@ in MUSE Data
   </footer>
 
 
+  <!-- Cat game icon (bottom right, left of the observatory icon) -->
+  <button id="cats-btn" class="observatory-btn cats-btn" type="button" aria-label="Open Cat Chase game" aria-haspopup="dialog" title="Cat Chase">
+    <svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 38V14l8 7h12l8-7v24a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z"/>
+      <circle cx="18" cy="30" r="1.6" fill="currentColor"/>
+      <circle cx="30" cy="30" r="1.6" fill="currentColor"/>
+      <path d="M22 34l2 2 2-2"/>
+    </svg>
+  </button>
+
   <!-- Observatory icon (bottom right) -->
   <button id="observatory-btn" class="observatory-btn" type="button" aria-label="Open Birgewood Observatory" aria-haspopup="dialog" title="Birgewood Observatory">
     <svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -408,10 +418,28 @@ in MUSE Data
     </div>
   </dialog>
 
+  <!-- Cat game window (opens when the cat icon is clicked) -->
+  <dialog id="cats-dialog" class="window" aria-labelledby="cats-title">
+    <div class="window-bar">
+      <h2 id="cats-title">Cat Chase</h2>
+      <button class="window-close" type="button" aria-label="Close window" data-close>&times;</button>
+    </div>
+    <div class="window-body sky cats">
+      <canvas id="cats-canvas" tabindex="0" aria-label="Cat Chase game. Move with WASD or the arrow keys, click or tap to throw fish at the cats that follow you."></canvas>
+      <div class="sky-hint">WASD / arrows to move · click or tap to throw fish</div>
+      <div id="cats-hud" class="sky-info"></div>
+      <div id="cats-stick" class="cats-stick" aria-hidden="true"><span></span></div>
+      <div class="sky-toolbar">
+        <button class="sky-btn" type="button" data-cats-new>New game</button>
+      </div>
+    </div>
+  </dialog>
+
   <script src="script.js"></script>
   <script src="sky-data.js"></script>
   <script src="photos/photos.js"></script>
   <script src="sky.js"></script>
+  <script src="cats.js"></script>
 
 </body>
 </html>
