@@ -20,6 +20,11 @@
   const HIT_RADIUS = 26;     // how close a fish must get to a cat
   const START_CATS = 3;      // cats in round 1 (+1 each round)
   const MAX_CATS = 12;
+  const CAT_SIZE = 50;       // diameter of a cat on screen, in px
+
+  // Your cat. If the file is missing the game falls back to emoji cats.
+  const catImg = new Image();
+  catImg.src = "peppels.jpg";
 
   const MOVE_KEYS = ["w", "a", "s", "d", "arrowup", "arrowleft", "arrowdown", "arrowright"];
   const keys = {};
@@ -152,6 +157,28 @@
     ctx.restore();
   }
 
+  // A cat is the photo in a circle: white ring while it follows you, green once it is fed
+  function drawCat(c) {
+    const following = c.state === "follow";
+    if (!catImg.complete || !catImg.naturalWidth) {
+      emoji(following ? "🐱" : "😻", c.x, c.y, 30);
+      return;
+    }
+    const r = CAT_SIZE / 2;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, r, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.globalAlpha = following ? 1 : 0.7;
+    ctx.drawImage(catImg, c.x - r, c.y - r, CAT_SIZE, CAT_SIZE);
+    ctx.restore();
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, r, 0, Math.PI * 2);
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = following ? "rgba(255, 255, 255, 0.85)" : "#7dffb0";
+    ctx.stroke();
+  }
+
   function draw(now) {
     ctx.fillStyle = "#0a1a14";
     ctx.fillRect(0, 0, w, h);
@@ -173,7 +200,7 @@
       }
     }
 
-    for (const c of game.cats) emoji(c.state === "follow" ? "🐱" : "😻", c.x, c.y, 30);
+    for (const c of game.cats) drawCat(c);
     for (const f of game.fish) emoji("🐟", f.x, f.y, 22, now / 60);
     emoji("🧑‍🚀", p.x, p.y, 34);
 
