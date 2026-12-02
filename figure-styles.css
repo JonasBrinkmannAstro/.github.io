@@ -1,0 +1,31 @@
+/* Figures inside research cards — append this to style.css */
+
+.card-figure {
+  margin: 1.25rem 0;
+}
+
+.card-figure a {
+  display: block;
+  line-height: 0;              /* removes the gap below the image */
+}
+
+.card-figure img {
+  display: block;
+  width: 100%;
+  height: auto;                /* keeps the aspect ratio */
+  background: #fff;            /* the plots have a white background */
+  border-radius: 6px;
+}
+
+.card-figure a:focus-visible img,
+.card-figure a:hover img {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.card-figure figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  opacity: 0.75;               /* inherits your text colour, just softer */
+}
