@@ -549,3 +549,45 @@ select.sky-btn {
     transition: none;
   }
 }
+
+/* ---------- Cat Chase game ---------- */
+.cats-btn {
+  right: 5.25rem; /* sits left of the observatory icon */
+}
+
+.cats canvas {
+  cursor: crosshair;
+}
+
+/* On-screen move stick, touch screens only */
+.cats-stick {
+  display: none;
+  position: absolute;
+  left: 1rem;
+  bottom: 4rem;
+  width: 7rem;
+  height: 7rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: rgba(7, 11, 26, 0.5);
+  touch-action: none;
+}
+
+.cats-stick span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin: -1.3rem 0 0 -1.3rem;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: rgba(122, 162, 255, 0.35);
+  pointer-events: none;
+}
+
+@media (pointer: coarse) {
+  .cats-stick {
+    display: block;
+  }
+}
