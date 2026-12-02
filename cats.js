@@ -1,5 +1,6 @@
 // Cat Chase: cats follow you around. Throw fish at them - a cat only stops
 // following you when a fish actually hits it. Misses change nothing.
+// The cats slowly close in - if one touches you, the game is over.
 // Move: WASD / arrow keys (on-screen stick on touch screens). Throw: click / tap.
 (function catGame() {
   const dialog = document.getElementById("cats-dialog");
@@ -20,6 +21,8 @@
   const HIT_RADIUS = 26;     // how close a fish must get to a cat
   const START_CATS = 3;      // cats in round 1 (+1 each round)
   const MAX_CATS = 12;
+  const TOUCH_RADIUS = 34;   // a following cat this close to you ends the game
+  const CLOSE_IN = 9;        // px per second the circling cats creep closer to you
   const CAT_SIZE = 50;       // diameter of a cat on screen, in px
 
   // Your cat. If the file is missing the game falls back to emoji cats.
@@ -38,7 +41,7 @@
 
   // ---------- Game state ----------
   function newGame() {
-    game = { round: 0, throws: 0, hits: 0, cooldown: 0, banner: 0,
+    game = { round: 0, throws: 0, hits: 0, cooldown: 0, banner: 0, over: false, overT: 0,
              player: { x: w / 2, y: h / 2 }, cats: [], fish: [], hearts: [] };
     nextRound();
   }
@@ -81,6 +84,7 @@
 
   // ---------- Update ----------
   function update(dt) {
+    if (game.over) { game.overT += dt; return; }
     const p = game.player;
     game.cooldown -= dt;
 
@@ -99,7 +103,8 @@
       if (c.state === "follow") {
         // Chase a point that circles around you, so the cats keep weaving
         c.angle += c.dir * c.orbit * dt;
-        const r = c.radius + 25 * Math.sin(c.t * 2);
+        c.radius = Math.max(0, c.radius - CLOSE_IN * dt);   // creeping closer
+        const r = Math.max(0, c.radius + 25 * Math.sin(c.t * 2));
         c.tx = clamp(p.x + Math.cos(c.angle) * r, 10, w - 10);
         c.ty = clamp(p.y + Math.sin(c.angle) * r, 10, h - 10);
         speed = c.speed;
@@ -137,6 +142,13 @@
     });
 
     game.hearts = game.hearts.filter((hr) => (hr.y -= 32 * dt, hr.life -= dt) > 0);
+
+    // A cat that reaches you ends the game
+    if (game.cats.some((c) => c.state === "follow" && Math.hypot(c.x - p.x, c.y - p.y) < TOUCH_RADIUS)) {
+      game.over = true;
+      game.overT = 0;
+      return;
+    }
 
     // Round cleared once nobody follows you any more
     if (game.banner > 0) {
@@ -216,6 +228,20 @@
       ctx.fillText("Round " + game.round + " cleared!", w / 2, h / 2 - 60);
     }
 
+    if (game.over) {
+      ctx.fillStyle = "rgba(2, 4, 12, 0.7)";
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#e8ecff";
+      ctx.font = "600 32px system-ui, sans-serif";
+      ctx.fillText("A cat got you!", w / 2, h / 2 - 40);
+      ctx.font = "18px system-ui, sans-serif";
+      ctx.fillText("Rounds cleared: " + (game.round - 1) + " · hits " + game.hits + "/" + game.throws, w / 2, h / 2);
+      if (game.overT > 0.6) {   // short pause so frantic clicking doesn't skip the screen
+        ctx.fillStyle = "#9aa4cf";
+        ctx.fillText("Click, tap or press Enter to try again", w / 2, h / 2 + 36);
+      }
+    }
+
     const following = game.cats.filter((c) => c.state === "follow").length;
     const text = "Round " + game.round + " · " + following + (following === 1 ? " cat" : " cats") +
                  " still following · hits " + game.hits + "/" + game.throws;
@@ -247,6 +273,7 @@
     cancelAnimationFrame(raf);
     fit();
     newGame();
+    canvas.focus({ preventScroll: true });
     last = performance.now();
     raf = requestAnimationFrame(loop);
   }
@@ -272,6 +299,7 @@
     if (!dialog.open) return;
     const k = e.key.toLowerCase();
     if (MOVE_KEYS.includes(k)) { keys[k] = true; e.preventDefault(); }
+    if (game && game.over && game.overT > 0.6 && (k === "enter" || k === " ")) { start(); e.preventDefault(); }
   });
   window.addEventListener("keyup", (e) => { delete keys[e.key.toLowerCase()]; });
 
@@ -284,6 +312,10 @@
     if (e.pointerType === "mouse" && e.button !== 0) return;
     const pos = pointerPos(e);
     if (e.pointerType === "mouse") aim = pos;
+    if (game.over) {
+      if (game.overT > 0.6) start();
+      return;
+    }
     throwFish(pos.x, pos.y);
   });
   canvas.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") aim = pointerPos(e); });
