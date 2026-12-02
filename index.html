@@ -10,6 +10,27 @@
         content="Personal website of Jonas Brinkmann, astrophysicist. Research, publications and Birgewood Observatory.">
 
   <link rel="stylesheet" href="style.css">
+
+  <!-- Scales the research figures to the width of their card -->
+  <style>
+    .card { min-width: 0; }
+    .card-figure { margin: 1.25rem 0; max-width: 100%; min-width: 0; }
+    .card-figure a { display: block; line-height: 0; }
+    .card-figure img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      background: #fff;
+      border-radius: 6px;
+    }
+    .card-figure figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      opacity: 0.75;
+    }
+  </style>
 </head>
 
 <body>
