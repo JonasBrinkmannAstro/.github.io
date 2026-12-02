@@ -291,7 +291,7 @@
   dialog.querySelectorAll("[data-close]").forEach((btn) => {
     btn.addEventListener("click", () => dialog.close());
   });
-  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+  // (A click on the dark area outside does not close the game - only the X does.)
 
   dialog.querySelector("[data-cats-new]").addEventListener("click", start);
 
