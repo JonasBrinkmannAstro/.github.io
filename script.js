@@ -125,8 +125,11 @@ if (navToggle && nav) {
   const dialog = document.getElementById("observatory-dialog");
   if (!openBtn || !dialog || typeof dialog.showModal !== "function") return;
 
-  // Open from the icon
+  // Open from the icon, or from any button marked data-open-sky (e.g. the "Virtual observatory" card)
   openBtn.addEventListener("click", () => dialog.showModal());
+  document.querySelectorAll("[data-open-sky]").forEach((btn) => {
+    btn.addEventListener("click", () => dialog.showModal());
+  });
 
   // Close with the X button (Esc works automatically)
   dialog.querySelectorAll("[data-close]").forEach((btn) => {
