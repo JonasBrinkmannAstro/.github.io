@@ -216,6 +216,16 @@ in MUSE Data
         project dedicated to my astrophotography in my home village of Alt Zeschdorf.
       </p>
 
+      <!-- Photo of the observatory (change the file name if yours is different) -->
+      <figure class="observatory-photo">
+        <a href="images/birgewood-observatory.jpg" target="_blank" rel="noopener" title="Open full size">
+          <img src="images/birgewood-observatory.jpg"
+               alt="Wooden roll-off roof observatory shed on a meadow, with a Newtonian telescope on its mount inside and me standing at the entrance."
+               loading="lazy">
+        </a>
+        <figcaption>Birgewood Observatory: the roll-off roof shed with the Sky-Watcher 200 on its EQ5 mount.</figcaption>
+      </figure>
+
       <div class="cards">
 
         <article class="card">
@@ -228,8 +238,18 @@ in MUSE Data
         <article class="card">
           <h3>Virtual observatory</h3>
           <p>
-            Virtual observatory: link to it.
+            An interactive star map of the whole sky with my astrophotos placed at their real positions.
           </p>
+          <button class="open-sky-btn" type="button" data-open-sky aria-haspopup="dialog">
+            <svg viewBox="0 0 48 48" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="7" y="29" width="34" height="13" rx="1.5"/>
+              <path d="M10 29a14 14 0 0 1 28 0"/>
+              <path d="M23 23L33 10" stroke-width="5"/>
+              <path d="M21 42v-6a3 3 0 0 1 6 0v6"/>
+              <path d="M9 9v5M6.5 11.5h5"/>
+            </svg>
+            Open the sky viewer
+          </button>
         </article>
 
         <article class="card">
@@ -407,7 +427,7 @@ in MUSE Data
   <!-- Observatory icon (bottom right) -->
   <button id="observatory-btn" class="observatory-btn" type="button" aria-label="Open Birgewood Observatory" aria-haspopup="dialog" title="Birgewood Observatory">
     <svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect x="7" y="29" width="90" height="13" rx="1.5"/>
+      <rect x="7" y="29" width="34" height="13" rx="1.5"/>
       <path d="M10 29a14 14 0 0 1 28 0"/>
       <path d="M23 23L33 10" stroke-width="5"/>
       <path d="M21 42v-6a3 3 0 0 1 6 0v6"/>
