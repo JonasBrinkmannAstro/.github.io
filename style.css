@@ -222,6 +222,65 @@ main {
   color: var(--muted);
 }
 
+/* ---------- Observatory section: photo and sky-viewer button ---------- */
+.observatory-photo {
+  margin: 1.5rem 0 2rem;
+}
+
+.observatory-photo a {
+  display: block;
+  line-height: 0;
+}
+
+.observatory-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.observatory-photo a:hover img,
+.observatory-photo a:focus-visible img {
+  border-color: var(--accent);
+}
+
+.observatory-photo figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.open-sky-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--text);
+  background: rgba(122, 162, 255, 0.12);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.open-sky-btn svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.open-sky-btn:hover {
+  background: rgba(122, 162, 255, 0.25);
+}
+
+.open-sky-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   padding: 2rem 1.25rem;
